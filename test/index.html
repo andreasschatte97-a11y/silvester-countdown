@@ -3,118 +3,191 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Silvester weltweit</title>
+<meta name="theme-color" content="#0b1230">
+
+<title>Silvester Countdown Weltweit</title>
 
 <style>
+:root {
+  color-scheme: dark;
+  font-family: Arial, sans-serif;
+}
+
 * {
   box-sizing: border-box;
 }
 
 body {
   margin: 0;
-  font-family: Arial, sans-serif;
-  color: white;
-  background: radial-gradient(
-    ellipse at top,
-    #263b74,
-    #080c22 65%
-  );
   min-height: 100vh;
+  color: #fff;
+  background:
+    radial-gradient(ellipse at top, #303c78, #080d25 70%);
 }
 
 .container {
-  max-width: 800px;
+  max-width: 900px;
   margin: auto;
-  padding: 20px 15px;
+  padding: 20px 15px 50px;
 }
 
 header {
   text-align: center;
-  padding: 30px 15px;
-  border: 1px solid #d6b76c;
-  border-radius: 22px;
-  background: linear-gradient(
-    135deg,
-    #151b45,
-    #452b64
-  );
+  padding: 30px 10px;
 }
 
 h1 {
-  color: #ffe5a0;
-  font-size: 34px;
-}
-
-.fireworks {
-  font-size: 42px;
+  font-size: clamp(30px, 7vw, 48px);
+  color: #ffdc86;
+  margin: 10px 0;
 }
 
 .subtitle {
-  color: #d7d9ee;
+  color: #cbd2ea;
 }
 
-.countdown-box {
-  margin-top: 20px;
-  padding: 25px 10px;
+.firework-title {
+  font-size: 40px;
+}
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 35px 15px;
   text-align: center;
-  border: 1px solid #d6b76c;
-  border-radius: 20px;
-  background: #101c3c;
+  background: linear-gradient(135deg, #26335e, #111a3b);
+  border: 2px solid #caa75a;
+  border-radius: 24px;
+  box-shadow: 0 12px 35px #0006;
 }
 
-#selectedCity {
-  color: #ffe5a0;
-  font-size: 20px;
+.hero-content {
+  position: relative;
+  z-index: 2;
 }
 
-#countdown {
-  font-size: clamp(26px, 7vw, 46px);
+.city {
+  font-size: 25px;
   font-weight: bold;
-  color: #ffdb80;
-  margin: 15px 0;
+  color: #ffe4a0;
+}
+
+.countdown {
+  font-size: clamp(29px, 8vw, 58px);
+  font-weight: bold;
+  color: #ffda78;
+  margin: 20px 0;
   font-variant-numeric: tabular-nums;
+}
+
+.target {
+  color: #cbd2ea;
+}
+
+.fireworks {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.particle {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #ffe49a;
+  box-shadow: 0 0 12px #ffe49a;
+  animation: explode 2.5s ease-out forwards;
+}
+
+@keyframes explode {
+  0% {
+    opacity: 0;
+    transform: rotate(var(--angle)) translateX(0);
+  }
+
+  15% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform:
+      rotate(var(--angle))
+      translateX(var(--distance));
+  }
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+button {
+  cursor: pointer;
+  font: inherit;
+}
+
+.control-button {
+  flex: 1;
+  min-width: 140px;
+  padding: 14px;
+  background: #26365f;
+  border: 1px solid #c9a65a;
+  border-radius: 12px;
+  color: #ffe5aa;
+}
+
+.control-button.active {
+  background: #99732c;
+  color: white;
+}
+
+h2 {
+  color: #ffe1a0;
+  margin-top: 30px;
 }
 
 .search {
   width: 100%;
-  padding: 14px;
-  margin-top: 20px;
+  padding: 15px;
+  background: #19284c;
+  border: 1px solid #c9a65a;
   border-radius: 12px;
-  border: 1px solid #c1a365;
-  background: #172349;
   color: white;
   font-size: 16px;
 }
 
-.buttons {
+.tabs {
   display: flex;
   gap: 10px;
   margin: 15px 0;
 }
 
-.buttons button {
+.tabs button {
   flex: 1;
-  padding: 13px 5px;
+  padding: 13px;
+  background: #25365c;
+  border: 1px solid #b89b61;
   border-radius: 12px;
-  border: 1px solid #c1a365;
-  background: #27375e;
   color: white;
-  cursor: pointer;
 }
 
-.buttons button.active {
-  background: #9b742b;
+.tabs button.active {
+  background: #99732c;
 }
 
 .timezone {
   display: flex;
   align-items: center;
   gap: 10px;
-  background: #182447;
-  border: 1px solid #48557b;
-  border-radius: 14px;
-  padding: 12px;
+  padding: 13px;
   margin: 9px 0;
+  background: #182545;
+  border: 1px solid #40517b;
+  border-radius: 14px;
 }
 
 .timezone-info {
@@ -122,149 +195,301 @@ h1 {
   min-width: 0;
 }
 
+.timezone-info strong {
+  display: block;
+  font-size: 16px;
+}
+
 .timezone-info small {
   display: block;
-  color: #c3cce5;
+  color: #c4cce1;
   margin-top: 4px;
   overflow-wrap: anywhere;
 }
 
-.star,
-.select-city {
+.timezone-countdown {
+  color: #ffe19c;
+  margin-top: 7px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.icon-button {
+  min-width: 40px;
+  min-height: 42px;
   background: transparent;
-  border: none;
-  color: #ffdc78;
-  font-size: 28px;
-  cursor: pointer;
-  padding: 5px;
+  border: 1px solid #53638b;
+  border-radius: 10px;
+  color: #ffe29c;
+  font-size: 22px;
+}
+
+.regions {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.regions button {
+  padding: 15px 8px;
+  background: #24355c;
+  border: 1px solid #b89b61;
+  border-radius: 12px;
+  color: white;
+}
+
+.notice {
+  color: #c7d1e5;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.message {
+  display: none;
+  position: sticky;
+  bottom: 10px;
+  padding: 15px;
+  background: #806027;
+  border-radius: 12px;
+  text-align: center;
+  z-index: 5;
 }
 
 footer {
+  margin-top: 35px;
   text-align: center;
-  color: #bac5df;
+  color: #b8c4dd;
   font-size: 12px;
-  padding: 25px;
+  line-height: 1.6;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid #fff0a1;
+  outline-offset: 2px;
+}
+
+@media (min-width: 700px) {
+  .regions {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .particle {
+    animation: none;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<div class="container">
+<main class="container">
 
 <header>
-  <div class="fireworks">🎆 ✨ 🎇</div>
+  <div class="firework-title">🎆 ✨ 🥂 ✨ 🎇</div>
+
   <h1>Silvester weltweit</h1>
+
   <p class="subtitle">
-    Dein persönlicher Countdown ins neue Jahr
+    Dein festlicher Countdown rund um den Globus
   </p>
 </header>
 
-<section class="countdown-box">
-  <div id="selectedCity">⭐ Berlin</div>
-  <div id="countdown">Wird geladen...</div>
-  <div id="targetYear"></div>
+<section class="hero">
+
+  <div class="fireworks" id="fireworks"></div>
+
+  <div class="hero-content">
+
+    <div class="city" id="selectedCity">
+      ⭐ Berlin
+    </div>
+
+    <div class="countdown" id="countdown">
+      Wird geladen...
+    </div>
+
+    <div class="target" id="targetYear"></div>
+
+  </div>
+
 </section>
+
+<div class="controls">
+
+  <button
+    class="control-button"
+    id="soundButton"
+    type="button">
+    🔇 Sound einschalten
+  </button>
+
+  <button
+    class="control-button"
+    id="fireworkButton"
+    type="button">
+    🎇 Feuerwerk testen
+  </button>
+
+  <button
+    class="control-button"
+    id="notificationButton"
+    type="button">
+    🔔 Erinnerung aktivieren
+  </button>
+
+</div>
+
+<p class="notice">
+  Erinnerungen werden während der geöffneten
+  Testseite geprüft. Für zuverlässige
+  Hintergrundbenachrichtigungen auf Android
+  ist später eine zusätzliche Integration nötig.
+</p>
+
+<h2>⭐ Meine Lieblingszeitzonen</h2>
+
+<div id="favoritesList"></div>
+
+<h2>🌍 Weltübersicht</h2>
+
+<p class="notice">
+  Wähle eine Weltregion und anschließend eine Stadt.
+</p>
+
+<div class="regions" id="regions"></div>
+
+<h2>🔎 Zeitzonen entdecken</h2>
 
 <input
   class="search"
   id="search"
   type="search"
-  placeholder="🔎 Stadt oder Zeitzone suchen"
-  aria-label="Stadt oder Zeitzone suchen"
+  placeholder="Stadt oder Zeitzone suchen"
+  aria-label="Zeitzone suchen"
 >
 
-<div class="buttons">
-  <button id="favoritesButton" class="active">
-    ⭐ Favoriten
+<div class="tabs">
+
+  <button id="highlightsButton" class="active">
+    Highlights
   </button>
 
   <button id="allButton">
-    🌍 Alle Zeitzonen
+    Alle Zeitzonen
   </button>
+
 </div>
 
 <div id="timezoneList"></div>
 
+<div class="message" id="message" role="status"></div>
+
 <footer>
-  Deine Favoriten werden auf diesem Gerät gespeichert.
+  Silvester Countdown Weltweit
   <br>
-  Testversion ohne Werbung.
+  Premium-Testversion
+  <br>
+  Favoriten werden lokal gespeichert.
+  <br>
+  Keine Werbung in dieser Testversion.
 </footer>
 
-</div>
+</main>
 
 <script>
-const fallbackZones = [
+"use strict";
+
+/* =====================================
+   ZEITZONEN
+===================================== */
+
+const highlights = [
+  "Pacific/Auckland",
+  "Australia/Sydney",
+  "Asia/Tokyo",
+  "Asia/Dubai",
   "Europe/Berlin",
   "Europe/London",
-  "Europe/Paris",
-  "Europe/Rome",
-  "Europe/Madrid",
-  "Europe/Zurich",
-  "Europe/Vienna",
-  "Asia/Tokyo",
-  "Asia/Seoul",
-  "Asia/Dubai",
-  "Asia/Kolkata",
-  "Asia/Shanghai",
-  "Asia/Singapore",
-  "Australia/Sydney",
-  "Australia/Perth",
-  "Pacific/Auckland",
-  "Pacific/Honolulu",
   "America/New_York",
   "America/Los_Angeles",
-  "America/Chicago",
-  "America/Toronto",
-  "America/Sao_Paulo",
-  "America/Mexico_City",
-  "Africa/Cairo",
-  "Africa/Johannesburg"
+  "Pacific/Honolulu"
 ];
 
-const zones =
+const fallbackZones = [
+  ...highlights,
+  "Asia/Kolkata",
+  "Europe/Paris",
+  "Europe/Rome",
+  "Europe/Zurich",
+  "America/Toronto",
+  "America/Sao_Paulo",
+  "Africa/Cairo",
+  "Africa/Johannesburg",
+  "Asia/Shanghai",
+  "Asia/Singapore"
+];
+
+const regions = {
+  "🌊 Pazifik": [
+    "Pacific/Auckland",
+    "Pacific/Honolulu"
+  ],
+
+  "🦘 Australien": [
+    "Australia/Sydney",
+    "Australia/Perth"
+  ],
+
+  "🌸 Asien": [
+    "Asia/Tokyo",
+    "Asia/Dubai",
+    "Asia/Kolkata",
+    "Asia/Shanghai"
+  ],
+
+  "🏰 Europa": [
+    "Europe/Berlin",
+    "Europe/London",
+    "Europe/Paris",
+    "Europe/Rome"
+  ],
+
+  "🌎 Amerika": [
+    "America/New_York",
+    "America/Los_Angeles",
+    "America/Toronto",
+    "America/Sao_Paulo"
+  ],
+
+  "🌍 Afrika": [
+    "Africa/Cairo",
+    "Africa/Johannesburg"
+  ]
+};
+
+const browserZones =
   typeof Intl.supportedValuesOf === "function"
     ? Intl.supportedValuesOf("timeZone")
     : fallbackZones;
 
-const defaults = [
-  "Europe/Berlin",
-  "Asia/Tokyo",
-  "Australia/Sydney"
-];
-
-function readFavorites() {
+const zones = [
+  ...new Set([...browserZones, ...fallbackZones])
+].filter(zone => {
   try {
-    const saved = JSON.parse(
-      localStorage.getItem("silvester-favorites")
-    );
+    new Intl.DateTimeFormat("en", {
+      timeZone: zone
+    });
 
-    if (Array.isArray(saved)) {
-      return saved.filter(z => zones.includes(z));
-    }
-  } catch (error) {}
+    return true;
+  } catch {
+    return false;
+  }
+});
 
-  return defaults.filter(z => zones.includes(z));
-}
-
-let favorites = readFavorites();
-
-let selected = "Europe/Berlin";
-
-try {
-  selected =
-    localStorage.getItem("silvester-selected")
-    || "Europe/Berlin";
-} catch (error) {}
-
-if (!zones.includes(selected)) {
-  selected = zones[0];
-}
-
-let mode = "favorites";
-
-const element = id => document.getElementById(id);
+const $ = id => document.getElementById(id);
 
 function cityName(zone) {
   return zone
@@ -273,227 +498,758 @@ function cityName(zone) {
     .replaceAll("_", " ");
 }
 
-function saveSettings() {
-  try {
-    localStorage.setItem(
-      "silvester-favorites",
-      JSON.stringify(favorites)
-    );
+/* =====================================
+   SPEICHERUNG
+===================================== */
 
-    localStorage.setItem(
-      "silvester-selected",
-      selected
-    );
-  } catch (error) {
-    console.warn("Speichern nicht möglich.");
+function readStorage(key, fallback) {
+  try {
+    const value = localStorage.getItem(key);
+
+    return value === null
+      ? fallback
+      : JSON.parse(value);
+  } catch {
+    return fallback;
   }
 }
 
-function getLocalParts(zone, date) {
-  const formatter = new Intl.DateTimeFormat(
-    "en-US",
-    {
-      timeZone: zone,
-      year: "numeric",
-      month: "2-digit",
-      day: "2-digit",
-      hour: "2-digit",
-      minute: "2-digit",
-      second: "2-digit",
-      hourCycle: "h23"
-    }
-  );
+function saveStorage(key, value) {
+  try {
+    localStorage.setItem(
+      key,
+      JSON.stringify(value)
+    );
+  } catch {
+    console.warn("Lokales Speichern nicht möglich.");
+  }
+}
+
+let favorites = readStorage(
+  "silvester-premium-favorites",
+  [
+    "Europe/Berlin",
+    "Asia/Tokyo",
+    "Australia/Sydney"
+  ]
+);
+
+if (!Array.isArray(favorites)) {
+  favorites = [];
+}
+
+favorites = favorites.filter(
+  zone => zones.includes(zone)
+);
+
+let selected = readStorage(
+  "silvester-premium-selected",
+  "Europe/Berlin"
+);
+
+if (!zones.includes(selected)) {
+  selected = zones[0];
+}
+
+let currentView = "highlights";
+let currentRegion = "";
+
+let soundEnabled = false;
+let notificationsEnabled = false;
+
+let audioContext = null;
+let lastCelebration = "";
+let lastReminder = "";
+
+const formatters = new Map();
+
+/* =====================================
+   ZEITBERECHNUNG
+===================================== */
+
+function localParts(zone, timestamp) {
+
+  if (!formatters.has(zone)) {
+
+    formatters.set(
+      zone,
+      new Intl.DateTimeFormat("en-GB", {
+        timeZone: zone,
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hourCycle: "h23"
+      })
+    );
+  }
+
+  const formatter = formatters.get(zone);
 
   return Object.fromEntries(
-    formatter.formatToParts(date)
+    formatter
+      .formatToParts(new Date(timestamp))
       .filter(part => part.type !== "literal")
-      .map(part => [part.type, Number(part.value)])
+      .map(part => [
+        part.type,
+        Number(part.value)
+      ])
   );
 }
 
-function nextNewYear(zone) {
-  const now = Date.now();
-  const current = getLocalParts(zone, new Date(now));
+function localTimestamp(parts) {
+
+  return Date.UTC(
+    parts.year,
+    parts.month - 1,
+    parts.day,
+    parts.hour,
+    parts.minute,
+    parts.second
+  );
+}
+
+function nextNewYear(zone, now = Date.now()) {
+
+  const current = localParts(zone, now);
 
   const year = current.year + 1;
 
-  let target = Date.UTC(year, 0, 1);
+  const targetLocal = Date.UTC(year, 0, 1);
+
+  let guess = targetLocal;
 
   for (let i = 0; i < 5; i++) {
-    const local = getLocalParts(
-      zone,
-      new Date(target)
-    );
 
-    const localTimestamp = Date.UTC(
-      local.year,
-      local.month - 1,
-      local.day,
-      local.hour,
-      local.minute,
-      local.second
-    );
+    const parts = localParts(zone, guess);
 
-    target += Date.UTC(year, 0, 1) - localTimestamp;
+    const difference =
+      targetLocal - localTimestamp(parts);
+
+    guess += difference;
   }
 
   return {
-    milliseconds: Math.max(0, target - now),
+    milliseconds: Math.max(0, guess - now),
     year
   };
 }
 
 function formatCountdown(milliseconds) {
-  let seconds = Math.ceil(milliseconds / 1000);
+
+  let seconds = Math.max(
+    0,
+    Math.ceil(milliseconds / 1000)
+  );
 
   const days = Math.floor(seconds / 86400);
+
   seconds %= 86400;
 
   const hours = Math.floor(seconds / 3600);
+
   seconds %= 3600;
 
   const minutes = Math.floor(seconds / 60);
+
   seconds %= 60;
 
   const pad = value =>
     String(value).padStart(2, "0");
 
   return (
-    days + " Tage " +
+    days + " Tage · " +
     pad(hours) + ":" +
     pad(minutes) + ":" +
     pad(seconds)
   );
 }
 
-function updateCountdown() {
-  const result = nextNewYear(selected);
+/* =====================================
+   HINWEISE
+===================================== */
 
-  element("selectedCity").textContent =
-    "⭐ " + cityName(selected);
+let messageTimer;
 
-  element("countdown").textContent =
-    formatCountdown(result.milliseconds);
+function showMessage(text) {
 
-  element("targetYear").textContent =
-    "Bis zum 1. Januar " +
-    result.year +
-    " · " +
-    selected;
+  const message = $("message");
+
+  message.textContent = text;
+  message.style.display = "block";
+
+  clearTimeout(messageTimer);
+
+  messageTimer = setTimeout(() => {
+    message.style.display = "none";
+  }, 4500);
 }
 
-function renderZones() {
-  const search = element("search")
+/* =====================================
+   FAVORITEN
+===================================== */
+
+function saveFavorites() {
+
+  saveStorage(
+    "silvester-premium-favorites",
+    favorites
+  );
+}
+
+function selectCity(zone) {
+
+  selected = zone;
+
+  saveStorage(
+    "silvester-premium-selected",
+    selected
+  );
+
+  updateCountdown();
+
+  showMessage(
+    cityName(zone) +
+    " als Hauptcountdown ausgewählt"
+  );
+}
+
+function toggleFavorite(zone) {
+
+  if (favorites.includes(zone)) {
+
+    favorites = favorites.filter(
+      item => item !== zone
+    );
+
+  } else {
+
+    favorites.push(zone);
+  }
+
+  saveFavorites();
+
+  renderFavorites();
+  renderTimezones();
+}
+
+function moveFavorite(zone, direction) {
+
+  const index = favorites.indexOf(zone);
+
+  const target = index + direction;
+
+  if (
+    target < 0 ||
+    target >= favorites.length
+  ) {
+    return;
+  }
+
+  [
+    favorites[index],
+    favorites[target]
+  ] = [
+    favorites[target],
+    favorites[index]
+  ];
+
+  saveFavorites();
+
+  renderFavorites();
+}
+
+/* =====================================
+   ZEITZONEN-KARTEN
+===================================== */
+
+function createTimezoneCard(zone, isFavorite) {
+
+  const card = document.createElement("div");
+
+  card.className = "timezone";
+
+  const info = document.createElement("div");
+
+  info.className = "timezone-info";
+
+  const title = document.createElement("strong");
+
+  title.textContent = cityName(zone);
+
+  const subtitle = document.createElement("small");
+
+  subtitle.textContent = zone;
+
+  const timer = document.createElement("div");
+
+  timer.className = "timezone-countdown";
+
+  timer.dataset.zone = zone;
+
+  info.append(title, subtitle, timer);
+
+  card.append(info);
+
+  if (isFavorite) {
+
+    [-1, 1].forEach(direction => {
+
+      const button = document.createElement("button");
+
+      button.className = "icon-button";
+
+      button.textContent =
+        direction === -1 ? "↑" : "↓";
+
+      button.setAttribute(
+        "aria-label",
+        direction === -1
+          ? "Nach oben"
+          : "Nach unten"
+      );
+
+      button.onclick = () =>
+        moveFavorite(zone, direction);
+
+      card.append(button);
+    });
+  }
+
+  const star = document.createElement("button");
+
+  star.className = "icon-button";
+
+  star.textContent =
+    favorites.includes(zone) ? "★" : "☆";
+
+  star.setAttribute(
+    "aria-label",
+    "Favorit umschalten"
+  );
+
+  star.onclick = () =>
+    toggleFavorite(zone);
+
+  const select = document.createElement("button");
+
+  select.className = "icon-button";
+
+  select.textContent = "➜";
+
+  select.setAttribute(
+    "aria-label",
+    "Hauptcountdown auswählen"
+  );
+
+  select.onclick = () =>
+    selectCity(zone);
+
+  card.append(star, select);
+
+  return card;
+}
+
+function renderFavorites() {
+
+  const list = $("favoritesList");
+
+  list.replaceChildren();
+
+  if (favorites.length === 0) {
+
+    list.textContent =
+      "Noch keine Favoriten gespeichert.";
+
+    return;
+  }
+
+  favorites.forEach(zone => {
+
+    list.append(
+      createTimezoneCard(zone, true)
+    );
+  });
+
+  updateTimezoneTimers();
+}
+
+function renderTimezones() {
+
+  const search = $("search")
     .value
     .trim()
     .toLowerCase();
 
-  const source =
-    mode === "favorites" && !search
-      ? favorites
-      : zones;
+  let source;
 
-  const matches = source.filter(zone =>
-    zone.toLowerCase().includes(search) ||
-    cityName(zone).toLowerCase().includes(search)
-  );
+  if (search) {
 
-  const list = element("timezoneList");
+    source = zones;
+
+  } else if (currentRegion) {
+
+    source = regions[currentRegion];
+
+  } else if (currentView === "highlights") {
+
+    source = highlights;
+
+  } else {
+
+    source = zones;
+  }
+
+  const matches = source
+    .filter(zone => zones.includes(zone))
+    .filter(zone =>
+      zone.toLowerCase().includes(search) ||
+      cityName(zone).toLowerCase().includes(search)
+    )
+    .slice(0, 120);
+
+  const list = $("timezoneList");
+
   list.replaceChildren();
 
-  for (const zone of matches.slice(0, 100)) {
-    const row = document.createElement("div");
-    row.className = "timezone";
+  matches.forEach(zone => {
 
-    const star = document.createElement("button");
-    star.className = "star";
-    star.type = "button";
-    star.textContent =
-      favorites.includes(zone) ? "★" : "☆";
+    list.append(
+      createTimezoneCard(zone, false)
+    );
+  });
 
-    star.setAttribute(
-      "aria-label",
-      "Favorit umschalten"
+  if (matches.length === 0) {
+
+    list.textContent =
+      "Keine passende Zeitzone gefunden.";
+  }
+
+  updateTimezoneTimers();
+}
+
+function updateTimezoneTimers() {
+
+  const now = Date.now();
+
+  document.querySelectorAll(
+    "[data-zone]"
+  ).forEach(element => {
+
+    try {
+
+      const result = nextNewYear(
+        element.dataset.zone,
+        now
+      );
+
+      element.textContent =
+        formatCountdown(result.milliseconds);
+
+    } catch {
+
+      element.textContent =
+        "Zeit nicht verfügbar";
+    }
+  });
+}
+
+/* =====================================
+   WELTREGIONEN
+===================================== */
+
+function renderRegions() {
+
+  const container = $("regions");
+
+  Object.keys(regions).forEach(region => {
+
+    const button = document.createElement("button");
+
+    button.textContent = region;
+
+    button.onclick = () => {
+
+      currentRegion = region;
+
+      currentView = "all";
+
+      $("search").value = "";
+
+      $("highlightsButton").classList.remove(
+        "active"
+      );
+
+      $("allButton").classList.add(
+        "active"
+      );
+
+      renderTimezones();
+
+      $("timezoneList").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+    };
+
+    container.append(button);
+  });
+}
+
+/* =====================================
+   FEUERWERK
+===================================== */
+
+function launchFireworks(duration = 3500) {
+
+  const container = $("fireworks");
+
+  container.replaceChildren();
+
+  for (let i = 0; i < 70; i++) {
+
+    const particle = document.createElement("div");
+
+    particle.className = "particle";
+
+    const x = 15 + Math.random() * 70;
+
+    const y = 10 + Math.random() * 65;
+
+    const angle = Math.random() * 360;
+
+    const distance = 20 + Math.random() * 90;
+
+    particle.style.left = x + "%";
+
+    particle.style.top = y + "%";
+
+    particle.style.setProperty(
+      "--angle",
+      angle + "deg"
     );
 
-    star.onclick = () => {
-      if (favorites.includes(zone)) {
-        favorites = favorites.filter(
-          item => item !== zone
+    particle.style.setProperty(
+      "--distance",
+      distance + "px"
+    );
+
+    particle.style.animationDelay =
+      Math.random() + "s";
+
+    container.append(particle);
+  }
+
+  setTimeout(() => {
+    container.replaceChildren();
+  }, duration);
+}
+
+/* =====================================
+   SILVESTER-SOUND
+===================================== */
+
+function playSilvesterSound() {
+
+  if (!soundEnabled) {
+    return;
+  }
+
+  try {
+
+    const AudioClass =
+      window.AudioContext ||
+      window.webkitAudioContext;
+
+    if (!AudioClass) {
+      return;
+    }
+
+    if (!audioContext) {
+      audioContext = new AudioClass();
+    }
+
+    audioContext.resume();
+
+    const notes = [
+      523,
+      659,
+      784,
+      1047,
+      880,
+      784,
+      659,
+      1047
+    ];
+
+    const start = audioContext.currentTime;
+
+    notes.forEach((frequency, index) => {
+
+      const oscillator =
+        audioContext.createOscillator();
+
+      const gain =
+        audioContext.createGain();
+
+      const noteStart = start + index * 0.17;
+
+      oscillator.type = "sine";
+
+      oscillator.frequency.setValueAtTime(
+        frequency,
+        noteStart
+      );
+
+      gain.gain.setValueAtTime(
+        0.0001,
+        noteStart
+      );
+
+      gain.gain.exponentialRampToValueAtTime(
+        0.07,
+        noteStart + 0.02
+      );
+
+      gain.gain.exponentialRampToValueAtTime(
+        0.0001,
+        noteStart + 0.16
+      );
+
+      oscillator.connect(gain);
+
+      gain.connect(
+        audioContext.destination
+      );
+
+      oscillator.start(noteStart);
+
+      oscillator.stop(
+        noteStart + 0.17
+      );
+    });
+
+  } catch (error) {
+
+    showMessage(
+      "Sound wird auf diesem Gerät nicht unterstützt."
+    );
+  }
+}
+
+/* =====================================
+   BENACHRICHTIGUNGEN
+===================================== */
+
+function showReminder(text) {
+
+  showMessage(text);
+
+  if (
+    "Notification" in window &&
+    Notification.permission === "granted" &&
+    navigator.serviceWorker &&
+    navigator.serviceWorker.controller
+  ) {
+
+    navigator.serviceWorker.ready
+      .then(registration => {
+
+        registration.showNotification(
+          "Silvester weltweit",
+          {
+            body: text,
+            tag: "silvester"
+          }
         );
-      } else {
-        favorites.push(zone);
-      }
 
-      saveSettings();
-      renderZones();
-    };
+      })
+      .catch(() => {});
+  }
+}
 
-    const info = document.createElement("div");
-    info.className = "timezone-info";
+/* =====================================
+   HAUPTCOUNTDOWN
+===================================== */
 
-    const title = document.createElement("strong");
-    title.textContent = cityName(zone);
+function updateCountdown() {
 
-    const subtitle = document.createElement("small");
-    subtitle.textContent = zone;
+  const now = Date.now();
 
-    info.append(title, subtitle);
+  const result = nextNewYear(
+    selected,
+    now
+  );
 
-    const select = document.createElement("button");
-    select.className = "select-city";
-    select.type = "button";
-    select.textContent = "➜";
+  $("selectedCity").textContent =
+    "⭐ " + cityName(selected);
 
-    select.setAttribute(
-      "aria-label",
-      "Als Hauptcountdown auswählen"
+  $("countdown").textContent =
+    formatCountdown(result.milliseconds);
+
+  $("targetYear").textContent =
+    "Bis zum 1. Januar " +
+    result.year +
+    " · " +
+    selected;
+
+  const local = localParts(
+    selected,
+    now
+  );
+
+  const key =
+    selected + "-" + local.year;
+
+  const remaining = result.milliseconds;
+
+  /* Erinnerung 10 Minuten vorher */
+
+  if (
+    notificationsEnabled &&
+    remaining <= 600000 &&
+    remaining > 599000 &&
+    lastReminder !== key
+  ) {
+
+    lastReminder = key;
+
+    showReminder(
+      "Noch 10 Minuten bis Neujahr in " +
+      cityName(selected)
     );
-
-    select.onclick = () => {
-      selected = zone;
-      saveSettings();
-      updateCountdown();
-    };
-
-    row.append(star, info, select);
-    list.append(row);
   }
 
-  if (!matches.length) {
-    list.textContent = "Keine Zeitzonen gefunden.";
+  /* Feuerwerk bei Mitternacht */
+
+  if (
+    local.month === 1 &&
+    local.day === 1 &&
+    local.hour === 0 &&
+    local.minute === 0 &&
+    local.second < 3 &&
+    lastCelebration !== key
+  ) {
+
+    lastCelebration = key;
+
+    launchFireworks(6000);
+
+    playSilvesterSound();
+
+    if (notificationsEnabled) {
+
+      showReminder(
+        "Frohes neues Jahr in " +
+        cityName(selected) +
+        "! 🎆"
+      );
+    }
   }
 }
 
-function setMode(newMode) {
-  mode = newMode;
-
-  element("favoritesButton").classList.toggle(
-    "active",
-    mode === "favorites"
-  );
-
-  element("allButton").classList.toggle(
-    "active",
-    mode === "all"
-  );
-
-  renderZones();
-}
-
-element("favoritesButton").onclick = () =>
-  setMode("favorites");
-
-element("allButton").onclick = () =>
-  setMode("all");
-
-element("search").oninput = renderZones;
-
-renderZones();
-updateCountdown();
-
-setInterval(updateCountdown, 1000);
-</script>
-
-</body>
-</html>
+/* =====================================
+   BEDIENELEMENTE
+=====
