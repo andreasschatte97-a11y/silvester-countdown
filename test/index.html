@@ -1252,4 +1252,119 @@ function updateCountdown() {
 
 /* =====================================
    BEDIENELEMENTE
-=====
+  ===================================== */
+
+/* SUCHFUNKTION */
+
+$("search").addEventListener("input", () => {
+  currentRegion = "";
+  renderTimezones();
+});
+
+/* HIGHLIGHTS */
+
+$("highlightsButton").onclick = () => {
+  currentView = "highlights";
+  currentRegion = "";
+
+  $("highlightsButton").classList.add("active");
+  $("allButton").classList.remove("active");
+
+  renderTimezones();
+};
+
+/* ALLE ZEITZONEN */
+
+$("allButton").onclick = () => {
+  currentView = "all";
+  currentRegion = "";
+
+  $("allButton").classList.add("active");
+  $("highlightsButton").classList.remove("active");
+
+  renderTimezones();
+};
+
+/* SOUND */
+
+$("soundButton").onclick = () => {
+  soundEnabled = !soundEnabled;
+
+  $("soundButton").textContent = soundEnabled
+    ? "🔊 Sound eingeschaltet"
+    : "🔇 Sound einschalten";
+
+  $("soundButton").classList.toggle(
+    "active",
+    soundEnabled
+  );
+
+  if (soundEnabled) {
+    playSilvesterSound();
+  }
+};
+
+/* FEUERWERK */
+
+$("fireworkButton").onclick = () => {
+  launchFireworks(5000);
+  playSilvesterSound();
+};
+
+/* BENACHRICHTIGUNGEN */
+
+$("notificationButton").onclick = async () => {
+  notificationsEnabled = !notificationsEnabled;
+
+  if (
+    notificationsEnabled &&
+    "Notification" in window &&
+    window.isSecureContext
+  ) {
+    try {
+      const permission =
+        await Notification.requestPermission();
+
+      if (
+        permission === "granted" &&
+        "serviceWorker" in navigator
+      ) {
+        await navigator.serviceWorker.register("./sw.js");
+      }
+    } catch (error) {
+      console.warn("Benachrichtigung nicht verfügbar:", error);
+    }
+  }
+
+  $("notificationButton").textContent =
+    notificationsEnabled
+      ? "🔔 Erinnerung eingeschaltet"
+      : "🔔 Erinnerung aktivieren";
+
+  $("notificationButton").classList.toggle(
+    "active",
+    notificationsEnabled
+  );
+
+  showMessage(
+    notificationsEnabled
+      ? "Erinnerungen aktiviert, solange die Seite geöffnet ist."
+      : "Erinnerungen deaktiviert."
+  );
+};
+
+/* APP STARTEN */
+
+renderRegions();
+renderFavorites();
+renderTimezones();
+updateCountdown();
+
+launchFireworks(4000);
+
+setInterval(updateCountdown, 1000);
+setInterval(updateTimezoneTimers, 10000);
+
+</script>
+</body>
+</html>
